@@ -5,6 +5,7 @@ var cookieParser = require("cookie-parser");
 // const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const app = express();
 const stripe = require("stripe")(process.env.STRIPE_SECRETE_KEY);
+const registerSslcommerz = require("./sslcommerz");
 const cors = require("cors");
 const port = 4000;
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
@@ -116,6 +117,10 @@ async function run() {
 
       next();
     };
+
+    
+    registerSslcommerz(app, { client, ObjectId, verifyToken, verifyMember });
+
 
     // jwt related api
     app.post("/jwt", async (req, res) => {
